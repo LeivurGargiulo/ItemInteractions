@@ -51,12 +51,16 @@ public class ItemDecorationsHelper {
         }
 
         // Reverse: the container item is held by cursor, mark items in slots that can be added to it.
+        // Same colors as the forward case: green = container already holds this item, yellow = new item.
         ItemStorageHolder cursorHolder = ItemStorageHolder.ofItem(itemHeldByCursor);
-        if (cursorHolder.allowModification(itemHeldByCursor, minecraft.player) && cursorHolder.canAddItem(
-                itemHeldByCursor,
-                itemStack,
-                minecraft.player)) {
-            ItemDecorationsType.HAS_ITEM.extractRenderState(guiGraphics, font, itemPosX, itemPosY);
+        if (cursorHolder.allowModification(itemHeldByCursor, minecraft.player)) {
+            ItemDecorationsType type = ItemDecorationsType.pickType(cursorHolder,
+                    itemHeldByCursor,
+                    itemStack,
+                    minecraft.player);
+            if (type != null) {
+                type.extractRenderState(guiGraphics, font, itemPosX, itemPosY);
+            }
         }
     }
 
