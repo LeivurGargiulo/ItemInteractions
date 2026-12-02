@@ -30,20 +30,33 @@ public class ItemDecorationsHelper {
             return;
         }
 
-        ItemStorageHolder holder = ItemStorageHolder.ofItem(itemStack);
-        if (holder.allowModification(itemStack, minecraft.player) && allowSlotModification(slotBeingRendered,
+        ItemStack itemHeldByCursor = screen.getMenu().getCarried();
+        if (itemStack == itemHeldByCursor || !allowSlotModification(slotBeingRendered,
                 itemStack,
                 minecraft.player)) {
-            ItemStack itemHeldByCursor = screen.getMenu().getCarried();
-            if (itemStack != itemHeldByCursor) {
-                ItemDecorationsType type = ItemDecorationsType.pickType(holder,
-                        itemStack,
-                        itemHeldByCursor,
-                        minecraft.player);
-                if (type != null) {
-                    type.extractRenderState(guiGraphics, font, itemPosX, itemPosY);
-                }
+            return;
+        }
+
+        // Item held by cursor can be added to the container item in the slot.
+        ItemStorageHolder holder = ItemStorageHolder.ofItem(itemStack);
+        if (holder.allowModification(itemStack, minecraft.player)) {
+            ItemDecorationsType type = ItemDecorationsType.pickType(holder,
+                    itemStack,
+                    itemHeldByCursor,
+                    minecraft.player);
+            if (type != null) {
+                type.extractRenderState(guiGraphics, font, itemPosX, itemPosY);
+                return;
             }
+        }
+
+        // Reverse: the container item is held by cursor, mark items in slots that can be added to it.
+        ItemStorageHolder cursorHolder = ItemStorageHolder.ofItem(itemHeldByCursor);
+        if (cursorHolder.allowModification(itemHeldByCursor, minecraft.player) && cursorHolder.canAddItem(
+                itemHeldByCursor,
+                itemStack,
+                minecraft.player)) {
+            ItemDecorationsType.HAS_ITEM.extractRenderState(guiGraphics, font, itemPosX, itemPosY);
         }
     }
 
