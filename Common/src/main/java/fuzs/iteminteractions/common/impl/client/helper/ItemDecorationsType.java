@@ -1,6 +1,7 @@
 package fuzs.iteminteractions.common.impl.client.helper;
 
 import fuzs.iteminteractions.common.api.v2.world.item.storage.ItemStorageHolder;
+import fuzs.iteminteractions.common.impl.config.IndicatorPosition;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
@@ -44,12 +45,12 @@ public enum ItemDecorationsType {
         }
     }
 
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, int itemPosX, int itemPosY) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, int itemPosX, int itemPosY, IndicatorPosition position) {
         guiGraphics.pose().pushMatrix();
         guiGraphics.text(font,
                 this.string,
-                itemPosX + 19 - 2 - font.width(this.string),
-                itemPosY + 6 + 3,
+                position == IndicatorPosition.TOP_LEFT ? itemPosX : itemPosX + 19 - 2 - font.width(this.string),
+                position == IndicatorPosition.TOP_LEFT ? itemPosY : itemPosY + 6 + 3,
                 this.color,
                 true);
         guiGraphics.pose().popMatrix();

@@ -60,6 +60,10 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
         this.add("iteminteractions.config.reverse_single_item_scrolling.tooltip", "Invert the scroll wheel direction when moving items with a container item.");
         this.add("iteminteractions.config.control_scheme", "Mouse buttons");
         this.add("iteminteractions.config.control_scheme.tooltip", "Mouse button mappings when moving item contents. Split mirrors vanilla bundles; single maps everything to right click.");
+        this.add("iteminteractions.config.item_storage_indicator_position", "Indicator position");
+        this.add("iteminteractions.config.item_storage_indicator_position.tooltip", "Corner of the slot where the plus sign is drawn. Top left avoids overlapping the item count.");
+        this.add("iteminteractions.config.value.bottom_right", "Bottom right");
+        this.add("iteminteractions.config.value.top_left", "Top left");
         this.add("iteminteractions.config.value.always", "Always");
         this.add("iteminteractions.config.value.never", "Never");
         this.add("iteminteractions.config.value.shift", "Shift");

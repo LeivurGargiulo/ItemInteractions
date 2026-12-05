@@ -6,6 +6,7 @@ import fuzs.iteminteractions.common.impl.client.core.SimpleKeyType;
 import fuzs.iteminteractions.common.impl.config.ClickActionScheme;
 import fuzs.iteminteractions.common.impl.config.ClientConfig;
 import fuzs.iteminteractions.common.impl.config.ContentsPreview;
+import fuzs.iteminteractions.common.impl.config.IndicatorPosition;
 import fuzs.iteminteractions.common.impl.config.ItemHeldByCursorTooltip;
 import fuzs.iteminteractions.common.impl.config.ItemStorageTooltip;
 import fuzs.iteminteractions.common.impl.config.SlotHighlight;
@@ -63,6 +64,9 @@ public final class ItemInteractionsConfigScreen {
                 .section(text("moving"))
                 .toggle(label("item_storage_indicator"), () -> c.itemStorageIndicator, v -> c.itemStorageIndicator = v,
                         d.itemStorageIndicator).tooltip(tip("item_storage_indicator"))
+                .choice(label("item_storage_indicator_position"), Arrays.asList(IndicatorPosition.values()),
+                        () -> c.itemStorageIndicatorPosition, v -> c.itemStorageIndicatorPosition = v,
+                        d.itemStorageIndicatorPosition, name()).tooltip(tip("item_storage_indicator_position"))
                 .toggle(label("override_item_storage_bar"), () -> c.overrideItemStorageBar,
                         v -> c.overrideItemStorageBar = v, d.overrideItemStorageBar)
                 .tooltip(tip("override_item_storage_bar"))
@@ -92,6 +96,7 @@ public final class ItemInteractionsConfigScreen {
         put(keys, values, "item_held_by_cursor_tooltip", c.itemHeldByCursorTooltip);
         put(keys, values, "nested_item_tooltips", c.nestedItemTooltips);
         put(keys, values, "item_storage_indicator", c.itemStorageIndicator);
+        put(keys, values, "item_storage_indicator_position", c.itemStorageIndicatorPosition);
         put(keys, values, "override_item_storage_bar", c.overrideItemStorageBar);
         put(keys, values, "single_item_movement", c.singleItemMovement);
         put(keys, values, "reverse_single_item_scrolling", c.reverseSingleItemScrolling);

@@ -3,6 +3,7 @@ package fuzs.iteminteractions.common.impl.client.helper;
 import fuzs.iteminteractions.common.api.v2.world.item.storage.ItemStorageHolder;
 import fuzs.iteminteractions.common.impl.ItemInteractions;
 import fuzs.iteminteractions.common.impl.config.ClientConfig;
+import fuzs.iteminteractions.common.impl.config.IndicatorPosition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -21,9 +22,11 @@ public class ItemDecorationsHelper {
      * @see GuiGraphicsExtractor#itemDecorations(Font, ItemStack, int, int, String)
      */
     public static void extractItemDecorations(GuiGraphicsExtractor guiGraphics, Font font, ItemStack itemStack, int itemPosX, int itemPosY) {
-        if (!ItemInteractions.CONFIG.get(ClientConfig.class).itemStorageIndicator) {
+        ClientConfig config = ItemInteractions.CONFIG.get(ClientConfig.class);
+        if (!config.itemStorageIndicator) {
             return;
         }
+        IndicatorPosition position = config.itemStorageIndicatorPosition;
 
         Minecraft minecraft = Minecraft.getInstance();
         if (!(minecraft.gui.screen() instanceof AbstractContainerScreen<?> screen)) {
@@ -45,7 +48,7 @@ public class ItemDecorationsHelper {
                     itemHeldByCursor,
                     minecraft.player);
             if (type != null) {
-                type.extractRenderState(guiGraphics, font, itemPosX, itemPosY);
+                type.extractRenderState(guiGraphics, font, itemPosX, itemPosY, position);
                 return;
             }
         }
@@ -59,7 +62,7 @@ public class ItemDecorationsHelper {
                     itemStack,
                     minecraft.player);
             if (type != null) {
-                type.extractRenderState(guiGraphics, font, itemPosX, itemPosY);
+                type.extractRenderState(guiGraphics, font, itemPosX, itemPosY, position);
             }
         }
     }

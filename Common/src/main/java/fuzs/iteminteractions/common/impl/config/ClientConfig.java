@@ -29,6 +29,8 @@ public class ClientConfig implements ConfigCore {
     public SimpleKeyType verticalTooltipScrolling = SimpleKeyType.SHIFT;
     @Config(description = "Show an plus sign indicator on container items when the item stack held by the cursor can be added.")
     public boolean itemStorageIndicator = true;
+    @Config(description = "Corner of the item slot where the plus sign indicator is drawn. Use the top left corner to avoid overlapping the item count.")
+    public IndicatorPosition itemStorageIndicatorPosition = IndicatorPosition.BOTTOM_RIGHT;
     @Config(description = "Show a bar on container items indicating the current fill level.")
     public boolean overrideItemStorageBar = false;
     @Config(description = "Select a modifier key required to be held to use single item movement when enabled in the server config.")
