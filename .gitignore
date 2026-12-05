@@ -67,3 +67,5 @@ run
 
 # BlueJ files
 *.ctxt
+
+/libs/
