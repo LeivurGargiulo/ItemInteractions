@@ -1,5 +1,6 @@
 package fuzs.iteminteractions.common.api.v2.world.item.storage;
 
+import fuzs.iteminteractions.common.impl.world.item.container.BackpackNesting;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.item.ItemStack;
 
@@ -30,6 +31,6 @@ public abstract class ComponentBackedStorage implements VisualItemStorage {
 
     @Override
     public boolean mayPlace(ItemStack otherItem) {
-        return this.storageOptions.mayPlace(otherItem);
+        return this.storageOptions.mayPlace(otherItem) && !BackpackNesting.holdsBackpack(otherItem);
     }
 }

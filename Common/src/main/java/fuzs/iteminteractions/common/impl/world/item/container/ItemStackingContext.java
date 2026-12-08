@@ -49,6 +49,18 @@ public final class ItemStackingContext {
         }
     }
 
+    /**
+     * Returns the leftover of a just removed stack to where it came from. Unlike {@link #tryInsert} this does not ask
+     * whether the item may be placed: it was already inside, and refusing it here would delete it.
+     */
+    public void putBack(ItemStack itemStack, ItemStack remainder, int slotNum, SlotAccess slotAccess) {
+        if (!remainder.isEmpty()) {
+            Container container = this.storage.getWritableContainer(itemStack, this.player, slotAccess);
+            ItemSlot itemSlot = this.addItem(container, remainder, slotNum);
+            this.storage.setPrioritizedSlot(itemStack, this.player, itemSlot.slotNum());
+        }
+    }
+
     private int getInsertCountLimit(ItemStack itemStack, ItemStack otherItem) {
         int countLimit = Math.min(otherItem.getCount(),
                 this.holder.getAcceptableItemCount(itemStack, otherItem, this.player));

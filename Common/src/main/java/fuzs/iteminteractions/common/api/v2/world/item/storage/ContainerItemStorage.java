@@ -203,7 +203,7 @@ public interface ContainerItemStorage extends ItemStorage {
         if (scheme.removeStackedOnOther(clickAction) && (otherItem.isEmpty() || extractSingleItemOnly)) {
             ItemSlot itemSlot = context.removeOne(itemStack, otherItem, slot);
             if (!itemSlot.item().isEmpty()) {
-                context.tryInsert(itemStack, otherSlot.safeInsert(itemSlot.item()), itemSlot.slotNum(), slot);
+                context.putBack(itemStack, otherSlot.safeInsert(itemSlot.item()), itemSlot.slotNum(), slot);
                 if (!extractSingleItemOnly) {
                     this.playRemoveOneSound(player);
                 }

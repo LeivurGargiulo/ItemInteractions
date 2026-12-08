@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "iitest",
+  "version": "1",
+  "entrypoints": { "main": [ "iitest.NestingTest" ] }
+}
