@@ -5,9 +5,9 @@ plugins {
 dependencies {
     modApi(sharedLibs.fabricapi.fabric)
     modApi(sharedLibs.puzzleslib.fabric)
-    // Config screen: Mod Menu and LeivurUI are optional at runtime (the lib release jar sits in libs/, not committed).
+    // Config screen: Mod Menu and LumenUI are optional at runtime (the lib release jar sits in libs/, not committed).
     modCompileOnly("com.terraformersmc:modmenu:22.0.0-alpha.7") { isTransitive = false }
-    compileOnly(files(rootProject.file("libs/leivurui-0.2.0+26.3.jar")))
+    compileOnly(files(rootProject.file("libs/lumenui-0.3.0+26.3.jar")))
 }
 
 multiloader {
@@ -17,11 +17,11 @@ multiloader {
     }
 }
 
-// Extra metadata on top of what the convention plugin generates: the fork's author, the optional LeivurUI config screen.
+// Extra metadata on top of what the convention plugin generates: the fork's author, the optional LumenUI config screen.
 tasks.withType<net.fabricmc.loom.task.FabricModJsonV1Task>().configureEach {
     json {
         author("LumenMC")
-        recommends("leivurui", ">=0.2.0")
+        recommends("lumenui", ">=0.3.0")
         entrypoint("modmenu", "fuzs.iteminteractions.fabric.impl.client.ItemInteractionsModMenu")
     }
 }

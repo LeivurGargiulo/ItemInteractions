@@ -1,6 +1,6 @@
 package fuzs.iteminteractions.fabric.impl.client;
 
-import dev.leivur.ui.config.ConfigBuilder;
+import dev.lumenmc.ui.config.ConfigBuilder;
 import fuzs.iteminteractions.common.impl.ItemInteractions;
 import fuzs.iteminteractions.common.impl.client.core.SimpleKeyType;
 import fuzs.iteminteractions.common.impl.config.ClickActionScheme;
@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
-/** LeivurUI screen for the client config. Never touch this class unless LeivurUI is loaded. */
+/** LumenUI screen for the client config. Never touch this class unless LumenUI is loaded. */
 public final class ItemInteractionsConfigScreen {
 
     private static final String KEY = ItemInteractions.MOD_ID + ".config.";

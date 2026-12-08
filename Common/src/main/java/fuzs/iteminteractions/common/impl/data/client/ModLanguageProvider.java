@@ -28,7 +28,7 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
         this.add(ItemStorageTooltip.KEY_MAPPING, "Toggle Item Storage Tooltip");
         this.add(ItemHeldByCursorTooltip.KEY_MAPPING, "Toggle Item Held By Cursor Tooltip");
         this.addKeyCategory(ItemInteractions.MOD_ID, ItemInteractions.MOD_NAME);
-        // LeivurUI config screen
+        // LumenUI config screen
         this.add("iteminteractions.config.title", "Item Interactions");
         this.add("iteminteractions.config.tooltips", "Tooltips");
         this.add("iteminteractions.config.moving", "Moving items");
