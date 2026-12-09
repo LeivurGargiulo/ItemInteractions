@@ -50,6 +50,31 @@ public final class ItemStackingContext {
     }
 
     /**
+     * How many of {@code otherItem} {@link #tryInsert} would store right now, without changing anything. Must be asked
+     * before taking from a slot: output slots (crafting, furnace, trading) do not take a leftover back.
+     */
+    public int getInsertableCount(ItemStack itemStack, ItemStack otherItem, SlotAccess slotAccess) {
+        int countLimit = this.getInsertCountLimit(itemStack, otherItem);
+        if (countLimit <= 0 || otherItem.isEmpty()) {
+            return 0;
+        }
+
+        Container container = this.storage.getWritableContainer(itemStack, this.player, slotAccess);
+        int space = 0;
+        for (int slotNum = 0; slotNum < container.getContainerSize() && space < countLimit; slotNum++) {
+            ItemStack slotItem = container.getItem(slotNum);
+            if (slotItem.isEmpty()) {
+                space += Math.max(0, this.storage.getMaxStackSize(container, slotNum, otherItem));
+            } else if (ItemStack.isSameItemSameComponents(slotItem, otherItem)) {
+                space += Math.max(0,
+                        this.storage.getMaxStackSize(container, slotNum, slotItem) - slotItem.getCount());
+            }
+        }
+
+        return Math.min(space, countLimit);
+    }
+
+    /**
      * Returns the leftover of a just removed stack to where it came from. Unlike {@link #tryInsert} this does not ask
      * whether the item may be placed: it was already inside, and refusing it here would delete it.
      */

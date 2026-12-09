@@ -216,7 +216,10 @@ public interface ContainerItemStorage extends ItemStorage {
                 return false;
             }
 
-            otherItem = otherSlot.safeTake(otherItem.getCount(), otherItem.getCount(), player);
+            // Only take what fits; an output slot gives all or nothing and would not take a leftover back.
+            otherItem = otherSlot.safeTake(otherItem.getCount(),
+                    context.getInsertableCount(itemStack, otherItem, slot),
+                    player);
             int transferredCount = context.tryInsert(itemStack, otherItem, slot);
             otherItem.shrink(transferredCount);
             if (!extractSingleItemOnly) {
@@ -227,7 +230,12 @@ public interface ContainerItemStorage extends ItemStorage {
                 }
             }
 
-            otherSlot.safeInsert(otherItem);
+            ItemStack remainder = otherSlot.safeInsert(otherItem);
+            if (!remainder.isEmpty()) {
+                // should not happen, but never delete items
+                player.getInventory().placeItemBackInInventory(remainder, net.minecraft.util.Prediction.PREDICTED);
+            }
+
             this.broadcastChangesOnContainerMenu(itemStack, player);
             return true;
         } else {

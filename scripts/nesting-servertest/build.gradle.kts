@@ -14,6 +14,8 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:0.168.0+26.3")
     implementation(files(providers.gradleProperty("iiJar").getOrElse(
         fileTree("../../Fabric/build/libs") { include("iteminteractions-v*+fabric.jar") }.files.maxByOrNull { it.lastModified() }!!.path)))
+    // stacked shulkers and potions, when the jars are around
+    fileTree(File(System.getProperty("user.home"), "projects/Minecraft/mods-pending-server")) { include("lumenstackableshulkers-*.jar", "lumenstackablepotions-*.jar") }.files.forEach { implementation(files(it)) }
     implementation(cached("fuzs.puzzleslib/puzzleslib-fabric/26.3.19", "puzzleslib-fabric-26.3.19.jar"))
     implementation(cached("fuzs.forgeconfigapiport/forgeconfigapiport-fabric/26.3.1", "forgeconfigapiport-fabric-26.3.1.jar"))
 }
@@ -25,7 +27,7 @@ tasks.register("prepareRun") {
         d.deleteRecursively()
         d.mkdirs()
         File(d, "eula.txt").writeText("eula=true\n")
-        File(d, "server.properties").writeText("online-mode=false\nlevel-type=minecraft\\:flat\nserver-port=25853\ngenerate-structures=false\nmax-tick-time=-1\n")
+        File(d, "server.properties").writeText("online-mode=false\nlevel-type=minecraft\\:flat\nserver-port=25884\ngenerate-structures=false\nmax-tick-time=-1\n")
     }
 }
 tasks.matching { it.name == "runServer" }.configureEach { dependsOn("prepareRun") }

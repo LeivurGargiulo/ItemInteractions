@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v26.3.10-mc26.3.x] - 2026-12-08
+
+### Fixed
+
+- Items are no longer deleted when a storage item without enough room is clicked onto an output slot (crafting, furnace, villager trade): nothing is taken unless it all fits
+
 ## [v26.3.9-mc26.3.x] - 2026-12-08
 
 ### Fixed
